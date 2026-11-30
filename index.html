@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PyHọc – Học Python cùng trợ lý ảo</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">🐍 PyHọc</div>
+    <nav id="nav">
+      <button data-tab="home" class="active">Trang chủ</button>
+      <button data-tab="lessons">Bài giảng</button>
+      <button data-tab="practice">Thực hành</button>
+      <button data-tab="review">Ôn tập</button>
+      <button data-tab="assistant">Trợ lý ảo</button>
+      <button data-tab="about">Giới thiệu</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TRANG CHỦ -->
+    <section id="home" class="tab active">
+      <h1>Học Python từ cơ bản đến nâng cao</h1>
+      <p class="muted">Học – làm – ôn – hỏi trợ lý ngay trên một trang web. Code Python chạy trực tiếp trong trình duyệt, không cần cài đặt.</p>
+      <div class="grid">
+        <div class="card"><h3>📖 Bài giảng</h3><p>Lộ trình 3 cấp độ, ví dụ chạy thử ngay.</p><button class="btn" data-go="lessons">Vào học</button></div>
+        <div class="card"><h3>💻 Thực hành</h3><p>Viết code, hệ thống tự chấm bằng test.</p><button class="btn" data-go="practice">Làm bài</button></div>
+        <div class="card"><h3>📝 Ôn tập</h3><p>Trắc nghiệm, flashcard, ôn lại câu sai.</p><button class="btn" data-go="review">Ôn tập</button></div>
+        <div class="card"><h3>🤖 Trợ lý ảo</h3><p>Hỏi đáp, giải thích lỗi bằng tiếng Việt.</p><button class="btn" data-go="assistant">Hỏi trợ lý</button></div>
+      </div>
+      <h2>Tiến độ của bạn</h2>
+      <div id="progress"></div>
+    </section>
+
+    <!-- BÀI GIẢNG -->
+    <section id="lessons" class="tab">
+      <div class="split">
+        <aside id="lessonList" class="side"></aside>
+        <article id="lessonView" class="card"><p class="muted">← Chọn một bài giảng ở bên trái để bắt đầu.</p></article>
+      </div>
+    </section>
+
+    <!-- THỰC HÀNH -->
+    <section id="practice" class="tab">
+      <div class="split">
+        <aside id="exList" class="side"></aside>
+        <article id="exView" class="card"><p class="muted">← Chọn một bài tập ở bên trái.</p></article>
+      </div>
+    </section>
+
+    <!-- ÔN TẬP -->
+    <section id="review" class="tab">
+      <div class="row" id="reviewTabs">
+        <button class="btn active" data-mode="quiz">Trắc nghiệm</button>
+        <button class="btn" data-mode="flash">Flashcard</button>
+        <button class="btn" data-mode="wrong">Câu đã sai</button>
+      </div>
+      <div id="reviewBody" class="card"></div>
+    </section>
+
+    <!-- TRỢ LÝ ẢO -->
+    <section id="assistant" class="tab">
+      <h2>🤖 Trợ lý Python</h2>
+      <div id="chatLog" class="chatlog"></div>
+      <form id="chatForm" class="row">
+        <input id="chatInput" type="text" placeholder="Hỏi về Python, hoặc dán thông báo lỗi vào đây…" autocomplete="off">
+        <button class="btn primary" type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <!-- GIỚI THIỆU -->
+    <section id="about" class="tab">
+      <div class="card">
+        <h2>Giới thiệu &amp; cơ sở khoa học</h2>
+        <p><b>Bài báo tham khảo:</b> [Điền tên bài báo, tác giả, năm, nguồn/link]</p>
+        <p><b>Tóm tắt bài báo:</b> [Viết 5–7 câu tóm tắt ý chính của bài báo]</p>
+        <h3>Ý tưởng trong bài báo được áp dụng vào trang web<3:53 PM 11/30/2026/h3>
+        <table>
+          <tr><th>Ý tưởng từ bài báo</th><th>Chức năng tương ứng</th></tr>
+          <tr><td>[Ví dụ: phản hồi tức thì cho người học]</td><td>Chấm bài tự động ở mục Thực hành</td></tr>
+          <tr><td>[Ví dụ: hỗ trợ cá nhân hóa]</td><td>Trợ lý ảo giải thích lỗi theo code của người học</td></tr>
+          <tr><td>[Điền thêm]</td><td>[Điền thêm]</td></tr>
+        </table>
+        <p class="muted">Nhóm/Tác giả trang web: [Họ tên – Lớp – Trường]</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">PyHọc – sản phẩm học tập. Python chạy bằng Pyodide ngay trên trình duyệt của bạn.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/data-extra.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
